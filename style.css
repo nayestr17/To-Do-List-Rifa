@@ -1,0 +1,341 @@
+/* =========================
+   RESET
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* =========================
+   BODY
+========================= */
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #FAF5ED;
+    color: #3B2922;
+}
+
+/* =========================
+   BACKGROUND
+========================= */
+.container {
+    width: 100%;
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at top left, #E8D5BF 0%, transparent 40%),
+        linear-gradient(135deg, #F8F0E5, #E9D8C5, #D9BFA5);
+
+    padding: 70px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+/* =========================
+   MAIN CARD
+========================= */
+.ToDoList {
+    width: 100%;
+    max-width: 600px;
+    background: #FAF5ED;
+    padding: 40px;
+    border-radius: 22px;
+
+    box-shadow:
+        0 20px 50px rgba(59, 41, 34, 0.13);
+
+    border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+/* =========================
+   TITLE
+========================= */
+.ToDoList h1 {
+    font-size: 34px;
+    font-weight: 750;
+    color: #3B2922;
+    margin-bottom: 30px;
+    letter-spacing: -1px;
+    position: relative;
+    padding-bottom: 15px;
+}
+
+.ToDoList h1::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 55px;
+    height: 4px;
+    background: #B58A68;
+    border-radius: 10px;
+}
+
+/* =========================
+   INPUT AREA
+========================= */
+.row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    background: #FFFFFF;
+    padding: 9px;
+    border-radius: 14px;
+    margin-bottom: 25px;
+
+    border: 1px solid #E8D5BF;
+    box-shadow: 0 4px 12px rgba(59, 41, 34, 0.04);
+}
+
+/* INPUT */
+#inputTugas {
+    flex: 1;
+    min-width: 0;
+    padding: 14px 15px;
+
+    border: none;
+    outline: none;
+    background: transparent;
+
+    font-size: 14px;
+    color: #3B2922;
+}
+
+#inputTugas::placeholder {
+    color: #AA9989;
+}
+
+/* INPUT FOCUS */
+.row:focus-within {
+    border-color: #B58A68;
+    box-shadow: 0 0 0 3px rgba(181, 138, 104, 0.12);
+}
+
+/* =========================
+   ADD BUTTON
+========================= */
+#tombol {
+    padding: 13px 20px;
+
+    background: #765442;
+    color: #FFFFFF;
+
+    border: none;
+    border-radius: 10px;
+
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: 0.3s;
+}
+
+#tombol:hover {
+    background: #3B2922;
+    transform: translateY(-2px);
+}
+
+/* =========================
+   TASK LIST
+========================= */
+#listContainer {
+    padding: 0;
+    margin: 0;
+}
+
+#listContainer li {
+    display: flex;
+    align-items: center;
+
+    list-style: none;
+
+    background: #FFFFFF;
+    padding: 16px;
+    margin-top: 12px;
+
+    border-radius: 12px;
+    color: #3B2922;
+
+    border: 1px solid #EDE2D5;
+
+    transition: 0.25s;
+}
+
+#listContainer li:hover {
+    background: #F5EBDD;
+    border-color: #D6BDA5;
+    transform: translateX(4px);
+}
+
+/* =========================
+   CHECKBOX
+========================= */
+#listContainer li input[type="checkbox"] {
+    appearance: none;
+
+    width: 21px;
+    height: 21px;
+
+    border: 2px solid #B58A68;
+    border-radius: 6px;
+
+    margin-right: 13px;
+    cursor: pointer;
+    flex-shrink: 0;
+
+    position: relative;
+    transition: 0.2s;
+}
+
+#listContainer li input[type="checkbox"]:checked {
+    background: #765442;
+    border-color: #765442;
+}
+
+#listContainer li input[type="checkbox"]:checked::after {
+    content: "✓";
+
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+}
+
+/* =========================
+   TASK TEXT
+========================= */
+.task-text {
+    flex: 1;
+    font-size: 15px;
+    color: #4B352B;
+    overflow-wrap: anywhere;
+}
+
+#listContainer li.selesai .task-text {
+    text-decoration: line-through;
+    color: #A99A8B;
+    opacity: 0.8;
+}
+
+/* =========================
+   DELETE BUTTON
+========================= */
+.hapus {
+    margin-left: 10px;
+
+    color: #B58A68;
+    font-size: 20px;
+    font-weight: bold;
+
+    background: transparent;
+    border: none;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.hapus:hover {
+    color: #8B3028;
+    transform: scale(1.2);
+}
+
+/* =========================
+   STATISTICS
+========================= */
+.statistik {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+
+    margin-top: 30px;
+    padding: 0;
+
+    background: transparent;
+    border: none;
+}
+
+/* STAT ITEM */
+.statistik .stat-item {
+    flex: 1;
+    text-align: center;
+
+    background: #EFE2D2;
+    padding: 20px 10px;
+
+    border-radius: 14px;
+    border: 1px solid #E5D2BD;
+
+    transition: 0.25s;
+}
+
+.statistik .stat-item:hover {
+    background: #E8D5BF;
+    transform: translateY(-3px);
+}
+
+/* STAT LABEL */
+.statistik .stat-item span {
+    display: block;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    color: #806451;
+    margin-bottom: 9px;
+}
+
+/* STAT NUMBER */
+.statistik .stat-item strong {
+    display: block;
+
+    font-size: 25px;
+    font-weight: 750;
+
+    color: #3B2922;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 480px) {
+
+    .container {
+        padding: 30px 15px;
+    }
+
+    .ToDoList {
+        padding: 25px 18px;
+    }
+
+    .ToDoList h1 {
+        font-size: 29px;
+    }
+
+    #tombol {
+        padding: 13px 14px;
+        font-size: 12px;
+    }
+
+    .statistik {
+        gap: 7px;
+    }
+
+    .statistik .stat-item {
+        padding: 15px 5px;
+    }
+
+    .statistik .stat-item span {
+        font-size: 10px;
+    }
+
+    .statistik .stat-item strong {
+        font-size: 21px;
+    }
+}
